@@ -96,3 +96,7 @@ Das Skript kompiliert die Quellen mit `csc.exe` zu `AkkuSaver.exe` (einschließl
 | Acer BatteryControl nicht verfügbar | Das konkrete Acer-Modell oder dessen Firmware unterstützt Battery Health Mode möglicherweise nicht. |
 | Dell-BIOS lehnt einen Wert ab | BIOS-Bereiche beachten; ein BIOS-Administratorpasswort kann Änderungen verhindern. |
 | Änderung scheint nicht sofort zu wirken | Embedded Controller bzw. Firmware können den sichtbaren Ladezustand verzögert aktualisieren. Maßgeblich ist der zurückgelesene Status. |
+
+## Lizenz
+
+Akku-Saver steht unter der [MIT-Lizenz](LICENSE).
