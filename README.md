@@ -18,7 +18,7 @@ Getestet wurde die Dell-Steuerung auf einem **Dell XPS 15 9570** mit Windows 11.
 | Acer mit `root\wmi:BatteryControl` und unterstütztem Battery Health Mode | Firmware-Erhaltungsmodus ein/aus (modellabhängige feste Grenze) | Implementiert, nicht auf echter Acer-Hardware getestet |
 | TERRA/WORTMANN 1517 mit erreichbarer Insyde-DCHU-DLL und gültiger FlexiCharger-Leseantwort | Eigene Start- und Stoppgrenze; jede Änderung wird zurückgelesen | Auf TERRA 1517 mit Start 80 % / Stopp 81 % getestet; Laden bei 79 % und Stopp bei 81 % bestätigt |
 | TERRA/WORTMANN 1516 | Keine Änderung | Leseprobe auf dem getesteten 1516 lieferte keine bestätigten FlexiCharger-Schwellen |
-| Andere Modelle, darunter derzeit ASUS und HP | Optionale manuelle Warnungen bei Start-/Stoppwert | Keine automatische Ladebegrenzung; App muss laufen, Nutzer muss Netzteil selbst trennen/anschließen |
+| Andere Modelle (u. a. ausgewählte ASUS- und HP-Geräte) | Manuelle Warnungen; keine Hardwaresteuerung | Bei einzelnen Modellen könnten OEM-Ladeschnittstellen existieren. Diese sind in Akku-Saver noch nicht implementiert oder validiert; Verfügbarkeit hängt von Modell, Firmware und Treiber ab. |
 
 Die Erkennung prüft neben dem Hersteller auch, ob die jeweilige Schnittstelle tatsächlich antwortet. Ein Herstellername allein reicht nicht aus. Bei nicht unterstützten Geräten schreibt die App **nichts an BIOS oder Akku**. Stattdessen kann der Nutzer einen manuellen Erinnerungsmodus aktivieren: Akku-Saver warnt beim Erreichen der eingestellten Werte, kann den Ladestrom aber nicht stoppen. Die Protokolle unterscheiden sich oft sogar zwischen Modellen desselben Herstellers.
 
@@ -40,7 +40,7 @@ Die App liest den Zustand nach einer Änderung erneut aus der Hersteller-Schnitt
 - Lenovo- und Acer-Unterstützung ist noch nicht auf physischer Hardware dieses Projekts getestet. Auf dem TERRA 1517 wurden Start 80 %, Stopp 81 %, Laden bei 79 % und der Ladestopp bei 81 % bestätigt; die Werte bleiben über App-Neustarts erhalten. Der Pfad benötigt die vom offiziellen Control Center installierte `InsydeDCHU.dll`. Das getestete TERRA 1516 lieferte keine gültigen Schwellen und bleibt gesperrt.
 - Ein Laptop, dessen Hersteller keine programmierbare Ladegrenze anbietet, kann durch die App nicht nachträglich eine erhalten. Akku-Saver verwendet keine unsicheren generischen Schreibversuche.
 - Manuelle Erinnerungen sind reine Softwarewarnungen: Akku-Saver muss geöffnet bleiben (minimiert genügt) und darf nicht beendet werden. Bei Energiesparmodus/Ruhezustand wird nicht überwacht; zum tatsächlichen Stoppen musst du das Netzteil selbst abziehen.
-- HP-Geräte, die nur ein vorübergehendes Lade-Inhibit statt eines gespeicherten Schwellenwerts unterstützen, sind bewusst nicht enthalten: Dafür wäre ein dauerhaft laufender Hintergrundprozess erforderlich.
+- **ASUS/HP:** Bei ausgewählten Modellen können herstellerspezifische Ladefunktionen vorhanden sein, sie sind in Akku-Saver aber noch nicht implementiert oder auf Hardware geprüft. HP-Verbrauchermodelle, die nur ein vorübergehendes Lade-Inhibit anbieten, würden zusätzlich einen dauerhaft laufenden Hintergrundprozess benötigen; auch dieser Pfad ist nicht implementiert.
 
 > **Wichtig:** BIOS-Updates, Treiberänderungen oder ein CMOS-Reset können Einstellungen zurücksetzen. Manche Herstellerschnittstellen benötigen zusätzlich die vom Hersteller gelieferte Energieverwaltungssoftware bzw. den passenden Treiber.
 
