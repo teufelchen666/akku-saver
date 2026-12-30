@@ -1,0 +1,9 @@
+# Temporäre lokale Diagnoseausgabe
+neu 1.txt
+
+# Lokale IDE- und Build-Dateien
+.vs/
+*.suo
+*.user
+bin/
+obj/
