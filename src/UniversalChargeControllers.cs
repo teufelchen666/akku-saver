@@ -154,7 +154,7 @@ namespace AkkuSaver
         public string DeviceName { get { return _device; } }
         public string DisplayName { get { return _device + " · ThinkPad"; } }
         public ChargeUiKind UiKind { get { return ChargeUiKind.Thresholds; } }
-        public string PersistenceNote { get { return "Noch nicht auf echter ThinkPad-Hardware dieses Projekts getestet. Die Schwellen verwaltet der Embedded Controller."; } }
+        public string PersistenceNote { get { return "ThinkPad T480: Start 20 % / Stopp 80 % aktiv zurückgelesen und nach App-Neustarts bestätigt; tatsächlicher Ladestopp noch nicht beobachtet."; } }
         public string LimitLabel { get { return "Ladegrenze"; } }
 
         public BiosState ReadState()

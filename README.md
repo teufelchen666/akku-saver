@@ -13,7 +13,7 @@ Getestet wurde die Dell-Steuerung auf einem **Dell XPS 15 9570** mit Windows 11.
 | Hersteller / Gerätefamilie | Bedienung | Status |
 |---|---|---|
 | Dell mit `PrimaryBattChargeCfg`, `CustomChargeStart` und `CustomChargeStop` | Eigene Start- und Stoppgrenze sowie Dell-Modi | Auf Dell XPS 15 9570 getestet |
-| Lenovo ThinkPad mit erreichbarem `IBMPmDrv`-Treiber | Eigene Start- und Stoppgrenze | Implementiert, nicht auf echter ThinkPad-Hardware getestet |
+| Lenovo ThinkPad mit erreichbarem `IBMPmDrv`-Treiber | Eigene Start- und Stoppgrenze | Auf ThinkPad T480: Start 20 % / Stopp 80 % aktiv zurückgelesen und Persistenz über App-Neustarts bestätigt; tatsächlicher Ladestopp noch nicht beobachtet |
 | Lenovo IdeaPad / Legion / Yoga / ThinkBook mit `EnergyDrv` | Lenovo-Erhaltungsmodus ein/aus (modellabhängige feste Grenze) | Implementiert, nicht auf echter Lenovo-Hardware getestet |
 | Acer mit `root\wmi:BatteryControl` und unterstütztem Battery Health Mode | Firmware-Erhaltungsmodus ein/aus (modellabhängige feste Grenze) | Implementiert, nicht auf echter Acer-Hardware getestet |
 | TERRA/WORTMANN 1517 mit erreichbarer Insyde-DCHU-DLL und gültiger FlexiCharger-Leseantwort | Eigene Start- und Stoppgrenze; jede Änderung wird zurückgelesen | Auf TERRA 1517 mit Start 80 % / Stopp 81 % getestet; Laden bei 79 % und Stopp bei 81 % bestätigt |
@@ -37,7 +37,7 @@ Die App liest den Zustand nach einer Änderung erneut aus der Hersteller-Schnitt
 - Windows 10/11 (x64), .NET Framework 4.x (Bestandteil von Windows).
 - Administratorrechte (UAC-Abfrage beim Start).
 - Ein Gerät aus einer unterstützten Familie **und** eine passende, vom Gerät bereitgestellte Firmware-/Treiberschnittstelle.
-- Lenovo- und Acer-Unterstützung ist noch nicht auf physischer Hardware dieses Projekts getestet. Auf dem TERRA 1517 wurden Start 80 %, Stopp 81 %, Laden bei 79 % und der Ladestopp bei 81 % bestätigt; die Werte bleiben über App-Neustarts erhalten. Der Pfad benötigt die vom offiziellen Control Center installierte `InsydeDCHU.dll`. Das getestete TERRA 1516 lieferte keine gültigen Schwellen und bleibt gesperrt.
+- Acer-Unterstützung ist noch nicht auf physischer Hardware dieses Projekts getestet. Auf dem ThinkPad T480 wurden Start 20 %, Stopp 80 %, aktiver Status und Persistenz über App-Neustarts bestätigt; der tatsächliche Ladestopp ist noch nicht beobachtet. Auf dem TERRA 1517 wurden Start 80 %, Stopp 81 %, Laden bei 79 % und der Ladestopp bei 81 % bestätigt; die Werte bleiben über App-Neustarts erhalten. Der Pfad benötigt die vom offiziellen Control Center installierte `InsydeDCHU.dll`. Das getestete TERRA 1516 lieferte keine gültigen Schwellen und bleibt gesperrt.
 - Ein Laptop, dessen Hersteller keine programmierbare Ladegrenze anbietet, kann durch die App nicht nachträglich eine erhalten. Akku-Saver verwendet keine unsicheren generischen Schreibversuche.
 - Manuelle Erinnerungen sind reine Softwarewarnungen: Akku-Saver muss geöffnet bleiben (minimiert genügt) und darf nicht beendet werden. Bei Energiesparmodus/Ruhezustand wird nicht überwacht; zum tatsächlichen Stoppen musst du das Netzteil selbst abziehen.
 - **ASUS/HP:** Bei ausgewählten Modellen können herstellerspezifische Ladefunktionen vorhanden sein, sie sind in Akku-Saver aber noch nicht implementiert oder auf Hardware geprüft. HP-Verbrauchermodelle, die nur ein vorübergehendes Lade-Inhibit anbieten, würden zusätzlich einen dauerhaft laufenden Hintergrundprozess benötigen; auch dieser Pfad ist nicht implementiert.
